@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>С Новым годом, Кристина!</title>
+  <style>
+    :root {
+      --bg1: #06101f;
+      --bg2: #0b2038;
+      --bg3: #123356;
+      --text: #f7fbff;
+      --muted: #b9cbe0;
+      --accent: #ffd166;
+      --accent2: #7ee8fa;
+      --line: rgba(255,255,255,.16);
+      --radius: 28px;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 15% 0%, rgba(126,232,250,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(255,143,171,.14), transparent 60%),
+        radial-gradient(800px 600px at 50% 100%, rgba(255,209,102,.12), transparent 65%),
+        linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .flake {
+      position: fixed;
+      top: -10vh;
+      color: #fff;
+      animation: fall linear infinite;
+      text-shadow: 0 0 10px rgba(255,255,255,.55);
+      user-select: none;
+    }
+    @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .page {
+      position: relative;
+      z-index: 3;
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      position: relative;
+      padding: clamp(26px, 5vw, 54px) clamp(20px, 5vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.035)),
+        radial-gradient(600px 300px at 80% 20%, rgba(255,209,102,.14), transparent 70%);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero::after {
+      content: "❄";
+      position: absolute;
+      right: -20px;
+      top: -45px;
+      font-size: clamp(140px, 24vw, 280px);
+      color: rgba(255,255,255,.055);
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: #dbeafe;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .badge b { color: var(--accent); }
+
+    .portrait-wrap {
+      margin: 22px auto 14px;
+      width: clamp(160px, 28vw, 230px);
+      height: clamp(160px, 28vw, 230px);
+      border-radius: 50%;
+      padding: 6px;
+      background: conic-gradient(from 180deg, var(--accent), var(--accent2), #ff8fab, var(--accent));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 22px 60px rgba(0,0,0,.38);
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a3558, #0d2038);
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-fallback {
+      display: none;
+      font-size: clamp(44px, 9vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(126,232,250,.45);
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #fff, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0 auto;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.09);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,.15); transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(90deg, rgba(255,209,102,.22), rgba(126,232,250,.20));
+      border-color: rgba(255,255,255,.28);
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 36px 0 8px;
+      font-size: clamp(24px, 3.5vw, 34px);
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .section-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Переход к мемам */
+    .gate-wrap {
+      margin-top: 30px;
+    }
+
+    .gate-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 38px);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.045)),
+        radial-gradient(500px 220px at 80% 0%, rgba(255,209,102,.14), transparent 65%);
+      box-shadow: 0 18px 50px rgba(0,0,0,.24);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .gate-card.is-hidden {
+      opacity: 0;
+      transform: translateY(-10px) scale(.98);
+      pointer-events: none;
+      display: none;
+    }
+
+    .gate-icon {
+      font-size: 44px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .gate-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.5vw, 36px);
+      letter-spacing: -0.02em;
+    }
+
+    .gate-card p {
+      margin: 0 auto 18px;
+      max-width: 640px;
+      color: #dbeafe;
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    .gate-card p strong { color: var(--accent); }
+
+    .memes-section.is-hidden {
+      display: none;
+    }
+
+    .memes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .memes-grid.reveal {
+      animation: memesReveal .55s ease both;
+    }
+
+    @keyframes memesReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .meme-card {
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 16px 40px rgba(0,0,0,.20);
+    }
+    .meme-media {
+      aspect-ratio: 4 / 3;
+      background: rgba(0,0,0,.22);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .meme-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .meme-fallback {
+      display: none;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .meme-fallback b {
+      display: block;
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .meme-caption {
+      padding: 14px 16px 16px;
+      color: #dbeafe;
+      line-height: 1.45;
+      font-size: 15px;
+    }
+    .meme-caption strong { color: var(--accent); }
+
+    .greeting-card {
+      margin-top: 18px;
+      padding: clamp(22px, 4vw, 34px);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.045));
+      box-shadow: 0 18px 50px rgba(0,0,0,.22);
+      backdrop-filter: blur(12px);
+      line-height: 1.65;
+      color: #dbeafe;
+      text-align: center;
+      font-size: 17px;
+    }
+    .greeting-card p { margin: 0 0 12px; }
+    .greeting-card p:last-child { margin-bottom: 0; }
+    .greeting-card strong { color: #fff; }
+
+    footer {
+      margin-top: 28px;
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.10);
+      line-height: 1.6;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 760px) {
+      .memes-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flake { display: none; }
+      #fireworks { display: none; }
+      html { scroll-behavior: auto; }
+      .memes-grid.reveal { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="badge">🎄 С Новым годом · <b>2026</b></div>
+
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img src="kristina.jpg" alt="Кристина"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="portrait-fallback">КВ</div>
+        </div>
+      </div>
+
+      <h1>Кристина <span>Валентиновна</span></h1>
+      <p class="lead">
+        Пусть новый год будет чуть тише, теплее и добрее к тебе.
+        Меньше авралов, больше выдоха. Ты уже сделала много — и это не отменяется.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn primary" id="saluteBtn" type="button">🎆 Запустить салют ещё раз</button>
+        <a class="btn" href="#memesGate">Перейти к поддержке</a>
+      </div>
+    </header>
+
+    <!-- Переход к мемам -->
+    <section class="gate-wrap" id="memesGate" aria-label="Вступление перед мемами">
+      <div class="gate-card" id="gateCard">
+        <div class="gate-icon" aria-hidden="true">🫶</div>
+        <h2>Конец года выдался непростым</h2>
+        <p>
+          Столько задач, дедлайнов и напряжения — и всё это на фоне усталости.
+          Поэтому здесь не про продуктивность и не про «соберись».
+          Это <strong>тёплая поддерживающая пауза</strong>: можно выдохнуть,
+          улыбнуться и немного поднять себе настроение.
+        </p>
+        <p>
+          Ты справилась с большим, даже если сейчас кажется иначе.
+          А мемы ниже — просто чтобы стало чуть легче и веселее.
+        </p>
+        <button class="btn primary" id="openMemes" type="button">Поднять мотивацию</button>
+      </div>
+    </section>
+
+    <!-- Мемы: скрыты до нажатия -->
+    <section class="memes-section is-hidden" id="memes" aria-label="Мотивационные мемы">
+      <h2 class="section-title">Мотивационные мемы</h2>
+      <p class="section-sub">Просто чтобы улыбнуться. Файлы можно заменить на свои: meme-1.jpg … meme-6.jpg.</p>
+
+      <div class="memes-grid" id="memesGrid">
+        <article class="meme-card">
+          <div class="meme-media">
+            <img src="meme-1.jpg" alt="Мем 1"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="meme-fallback"><b>meme-1.jpg</b>Ты не обязана быть продуктивной 24/7</div>
+          </div>
+          <div class="meme-caption"><strong>Ты не обязана быть продуктивной 24/7.</strong> Иногда лучший план — чай и выдох.</div>
+        </article>
+
+        <article class="meme-card">
+          <div class="meme-media">
+            <img src="meme-2.jpg" alt="Мем 2"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="meme-fallback"><b>meme-2.jpg</b>Сначала чай, потом дедлайны</div>
+          </div>
+          <div class="meme-caption"><strong>Сначала чай, потом дедлайны.</strong> Мир не рухнет за эти пять минут.</div>
+        </article>
+
+        <article class="meme-card">
+          <div class="meme-media">
+            <img src="meme-3.jpg" alt="Мем 3"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="meme-fallback"><b>meme-3.jpg</b>Тревога не равна ответственности</div>
+          </div>
+          <div class="meme-caption"><strong>Тревога не равна ответственности.</strong> Можно быть спокойной и всё равно всё успеть.</div>
+        </article>
+
+        <article class="meme-card">
+          <div class="meme-media">
+            <img src="meme-4.jpg" alt="Мем 4"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="meme-fallback"><b>meme-4.jpg</b>Отдых — это тоже задача</div>
+          </div>
+          <div class="meme-caption"><strong>Отдых — это тоже задача.</strong> И её можно выполнить с удовольствием.</div>
+        </article>
+
+        <article class="meme-card">
+          <div class="meme-media">
+            <img src="meme-5.jpg" alt="Мем 5"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="meme-fallback"><b>meme-5.jpg</b>Ты уже сделала много</div>
+          </div>
+          <div class="meme-caption"><strong>Ты уже сделала много.</strong> Это не отменяется из-за одной незакрытой задачи.</div>
+        </article>
+
+        <article class="meme-card">
+          <div class="meme-media">
+            <img src="meme-6.jpg" alt="Мем 6"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="meme-fallback"><b>meme-6.jpg</b>Будь как ёлка — светись</div>
+          </div>
+          <div class="meme-caption"><strong>Будь как ёлка — светись.</strong> Даже если сегодня не идеальный день.</div>
+        </article>
+      </div>
+    </section>
+
+    <h2 class="section-title">Поздравление</h2>
+    <section class="greeting-card">
+      <p><strong>С наступающим Новым годом!</strong></p>
+      <p>
+        Пусть в новом году будет больше спокойного сердцебиения, хорошего настроения
+        и лёгкого состояния души. Пусть никто не даёт твоему огоньку потушить тебя —
+        ни дедлайны, ни чужие ожидания, ни серые дни.
+      </p>
+      <p>
+        Радуйся мелочам: тёплому чаю, снегу за окном, музыке в дороге,
+        тихому вечеру в тёплых носках. <strong>Целую! До скорой встречи!</strong>
+      </p>
+    </section>
+
+    <footer>
+      <strong>С наступающим Новым годом!</strong><br />
+      Пусть будет больше спокойного сердцебиения, хорошего настроения
+      и лёгкого состояния души.
+    </footer>
+  </main>
+
+  <script>
+    /* Снег */
+    (function () {
+      const snow = document.getElementById('snow');
+      if (!snow) return;
+      const count = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 70;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        flake.textContent = '❄';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = 8 + Math.random() * 14 + 'px';
+        flake.style.opacity = 0.25 + Math.random() * 0.65;
+        flake.style.animationDuration = 8 + Math.random() * 12 + 's';
+        flake.style.animationDelay = -Math.random() * 20 + 's';
+        snow.appendChild(flake);
+      }
+    })();
+
+    /* Переход к мемам */
+    (function () {
+      const gateCard = document.getElementById('gateCard');
+      const memesSection = document.getElementById('memes');
+      const memesGrid = document.getElementById('memesGrid');
+      const openBtn = document.getElementById('openMemes');
+
+      if (!gateCard || !memesSection || !openBtn) return;
+
+      function openMemes() {
+        gateCard.classList.add('is-hidden');
+        memesSection.classList.remove('is-hidden');
+
+        if (memesGrid) {
+          memesGrid.classList.add('reveal');
+        }
+
+        requestAnimationFrame(() => {
+          memesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      openBtn.addEventListener('click', openMemes);
+    })();
+
+    /* Салют */
+    (function () {
+      const canvas = document.getElementById('fireworks');
+      if (!canvas) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let particles = [];
+      let rockets = [];
+      let running = false;
+      let stopAt = 0;
+      let rafId = null;
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function randomColor() {
+        const colors = ['#ffd166', '#7ee8fa', '#ff8fab', '#ffffff', '#b8f2e6', '#ffb703'];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      function launchRocket() {
+        const x = W * (0.15 + Math.random() * 0.7);
+        const targetY = H * (0.15 + Math.random() * 0.35);
+        rockets.push({
+          x, y: H + 10,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: -(7 + Math.random() * 3),
+          targetY,
+          color: randomColor(),
+          trail: []
+        });
+      }
+
+      function explode(x, y, color) {
+        const count = 60 + Math.floor(Math.random() * 50);
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 4.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            color: Math.random() < 0.25 ? '#fff' : color,
+            size: 1.2 + Math.random() * 1.8
+          });
+        }
+      }
+
+      function frame() {
+        if (!running) return;
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 8) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.12;
+
+          ctx.beginPath();
+          ctx.moveTo(r.trail[0].x, r.trail[0].y);
+          for (let j = 1; j < r.trail.length; j++) {
+            ctx.lineTo(r.trail[j].x, r.trail[j].y);
+          }
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2;
+          ctx.globalAlpha = 0.8;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          if (r.y <= r.targetY || r.vy >= -0.5) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.vx *= 0.992;
+          p.vy *= 0.992;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (Date.now() > stopAt && rockets.length === 0 && particles.length === 0) {
+          running = false;
+          ctx.clearRect(0, 0, W, H);
+          return;
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function startSalute(durationMs) {
+        if (running) {
+          stopAt = Date.now() + durationMs;
+          return;
+        }
+        running = true;
+        stopAt = Date.now() + durationMs;
+        particles = [];
+        rockets = [];
+
+        const volley = 6;
+        for (let i = 0; i < volley; i++) {
+          setTimeout(launchRocket, i * 280);
+        }
+        setTimeout(() => launchRocket(), 1400);
+        setTimeout(() => launchRocket(), 2200);
+
+        frame();
+      }
+
+      setTimeout(() => startSalute(4500), 300);
+
+      const btn = document.getElementById('saluteBtn');
+      if (btn) {
+        btn.addEventListener('click', () => startSalute(3500));
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          running = false;
+          ctx.clearRect(0, 0, W, H);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
